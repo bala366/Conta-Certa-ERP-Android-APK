@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+android {
+    namespace 'br.com.contacerta.erp'
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+    defaultConfig {
+        def teste = System.getenv('TESTE') == 'true'
+        applicationId = teste ? 'br.com.contacerta.erp.avaliacao' : 'br.com.contacerta.erp'
+        manifestPlaceholders = [nomeApp: teste ? 'Conta Certa TESTE' : 'Conta Certa V053']
+        minSdk 26
+        targetSdk 35
+        versionCode 5301
+        versionName '053.1'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.teste' }
+    }
+}
+chaquopy { defaultConfig { version = "3.11" } }
