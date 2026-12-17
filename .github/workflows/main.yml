@@ -1,0 +1,38 @@
+name: Conta Certa ERP V053
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Verificar e compilar
+        env:
+          TESTE: ${{ secrets.CONTA_CERTA_CHAVE == '' }}
+        run: bash projeto/compilar.sh
+      - name: Assinar e conferir
+        env:
+          CHAVE: ${{ secrets.CONTA_CERTA_CHAVE }}
+        run: bash projeto/assinar.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Conta-Certa-V053
+          path: apk/*.apk
+          if-no-files-found: error
